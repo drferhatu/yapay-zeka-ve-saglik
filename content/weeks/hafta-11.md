@@ -98,10 +98,14 @@ Bence bu çalışmanın en kıymetli bulgusu ise başka bir satırda. Eski risk 
 Adını da bilerek seçmişler: Mirai, Japoncada "gelecek" demek (未来). Bir mamografiye bakıp bugünü değil, beş yıl sonrasını söylemeye çalışan bir model için yerinde bir isim. Ekibin kendi hazırladığı üç dakikalık tanıtım videosunu derste birlikte izliyoruz; İngilizce, ama altyazıyı açabilirsiniz.
 
 <figure style="margin:1.5rem 0">
-  <div style="position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid #e3ddd2;background:#10262e">
-    <iframe src="https://www.youtube-nocookie.com/embed/-qKNs2mrqAk" title="Mirai: Meme kanseri riskini yıllar öncesinden yapay zeka ile tahmin etmek (MIT Jameel Clinic)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
-  </div>
-  <figcaption style="margin-top:.5rem;font-size:.85rem;color:#6a838b">Mirai | Predicting breast cancer risk years in advance with AI. MIT Jameel Clinic, 29 Haziran 2026, 3 dakika. <a href="https://www.youtube.com/watch?v=-qKNs2mrqAk" target="_blank" rel="noopener">YouTube'da aç</a></figcaption>
+  <a href="https://www.youtube.com/watch?v=-qKNs2mrqAk" target="_blank" rel="noopener" aria-label="Mirai tanıtım videosunu YouTube'da aç" style="position:relative;display:block;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid #e3ddd2;background:#10262e url('https://i.ytimg.com/vi/-qKNs2mrqAk/hqdefault.jpg') center/cover no-repeat;text-decoration:none">
+    <span style="position:absolute;inset:0;background:linear-gradient(to top, rgba(16,38,46,.85), rgba(16,38,46,.15))"></span>
+    <span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:999px;background:#e4572e;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35)">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+    </span>
+    <span style="position:absolute;left:20px;right:20px;bottom:16px;color:#fff;font-weight:700;font-size:1.05rem;line-height:1.35">Mirai: Meme kanseri riskini yıllar öncesinden tahmin etmek<br><span style="font-weight:500;font-size:.85rem;opacity:.85">MIT Jameel Clinic · 3 dakika · YouTube'da açılır</span></span>
+  </a>
+  <figcaption style="margin-top:.5rem;font-size:.85rem;color:#6a838b">Mirai | Predicting breast cancer risk years in advance with AI. MIT Jameel Clinic, 29 Haziran 2026. Video sahibi başka sitelerde oynatmaya izin vermediği için görsele tıklayınca YouTube'da açılır.</figcaption>
 </figure>
 
 > [!not] Adların hikâyesi
