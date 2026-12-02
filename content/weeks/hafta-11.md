@@ -81,9 +81,9 @@ Burada geçen haftaki cümleyi hatırlayın. Abràmoff poliklinikte bir sorun g�
 
 ## Yön değiştirmek
 
-İyileştikten sonra araştırma alanını değiştiriyor. İlk işi kendi uzmanlığına en yakın olanı: Hastane kayıtlarındaki o serbest metni dil işleme yöntemleriyle okunur hâle getirmek. Ardından asıl soruya geçiyor: Bir mamografiye bakarak, o kadında önümüzdeki yıllarda kanser gelişip gelişmeyeceği tahmin edilebilir mi?
+İyileştikten sonra araştırma alanını değiştiriyor. İlk işi kendi uzmanlığına en yakın olanı: Hastane kayıtlarındaki o serbest metni dil işleme yöntemleriyle okunur hâle getirmek. Ardından asıl soruya geçiyor: Bir mamografiye bakarak, o kadında önümüzdeki yıllarda kanser gelişip gelişmeyeceği tahmin edilebilir mi? Mamografi, memenin düşük dozlu röntgen ışınıyla, yani X-ray ile çekilen görüntüsüdür ve meme kanseri taramasının temel aracıdır.
 
-Bu sorunun geçen haftakinden farkını açmam gerek, çünkü önemli. Retinopati sistemi "bu gözde şu an hastalık var mı" sorusuna cevap veriyordu; yani bir saptama yapıyordu. Barzilay'ın sorduğu ise bir tahmin: Radyoloğun bugün "temiz" dediği bir filmde, gelecekteki riskin izi var mı? O güne kadar risk, yaş ve aile öyküsü gibi bilgilerden hesaplanıyordu ve mamografinin kendisi bu hesaba neredeyse hiç girmiyordu.
+Bu sorunun geçen haftakinden farkını açmam gerek, çünkü önemli. Retinopati sistemi "bu gözde şu an hastalık var mı" sorusuna cevap veriyordu; yani bir saptama yapıyordu. Barzilay'ın sorduğu ise bir tahmin: Radyoloğun bugün "temiz" dediği bir mamografide, gelecekteki riskin izi var mı? O güne kadar risk, yaş ve aile öyküsü gibi bilgilerden hesaplanıyordu ve mamografinin kendisi bu hesaba neredeyse hiç girmiyordu.
 
 Bunun için veriye ihtiyacı vardı ve veriye ulaşmak başlı başına bir iş çıktı. Massachusetts General Hospital'dan radyolog Connie Lehman ile birlikte çalışmaya başladılar; anlattığına göre hastane verisini alabilmek neredeyse iki yıl sürdü. Modeli geliştiren kişi de onun doktora öğrencisi Adam Yala oldu.
 
@@ -118,11 +118,11 @@ Adını da bilerek seçmişler: Mirai, Japoncada "gelecek" demek (未来). Bir m
 > [!tanim] Saptamak ile tahmin etmek
 > Saptama, "şu an hastalık var mı" sorusuna cevap verir; geçen haftaki retinopati sistemi bunu yapıyordu. Risk tahmini ise "ileride hastalık gelişme olasılığı ne" sorusuna cevap verir ve sonucu bir tanı değil, bir olasılıktır. Yüksek risk çıkan kişi hasta değildir; daha sık izlenmesi gereken kişidir.
 
-## Kendi filmleri
+## Kendi mamografi görüntüleri
 
 Hikâyenin en çarpıcı anı sistemi bitirdikten sonra geliyor. Barzilay, tanı almadan önceki yıllarda çekilmiş kendi mamografilerini modele veriyor. Kendi sözleriyle: "Sistemi geliştirmeyi bitirdiğimizde dönüp kendi mamografilerime baktık ve kanserimin, tanımdan en az iki yıl önce makineler tarafından görüldüğü gayet açıktı."
 
-Bu cümleyi dersimizin alışkanlığıyla tartalım, çünkü çok etkileyici olması onu sorgulamamıza engel değil. Bu, yayımlanmış bir çalışmanın bulgusu değil; Barzilay'ın kendi filmleri hakkında söylediği bir söz. Tek bir hastadan genelleme yapılmaz ve geriye dönüp bakmak her zaman ileriye bakmaktan kolaydır. Ama onu bu işe neyin bağladığını anlamak için bilmeniz gereken bir söz: Yaptığı aracın, iki yıl önce kendisine bir şey söyleyebileceğini görmüş biri o.
+Bu cümleyi dersimizin alışkanlığıyla tartalım, çünkü çok etkileyici olması onu sorgulamamıza engel değil. Bu, yayımlanmış bir çalışmanın bulgusu değil; Barzilay'ın kendi görüntüleri hakkında söylediği bir söz. Tek bir hastadan genelleme yapılmaz ve geriye dönüp bakmak her zaman ileriye bakmaktan kolaydır. Ama onu bu işe neyin bağladığını anlamak için bilmeniz gereken bir söz: Yaptığı aracın, iki yıl önce kendisine bir şey söyleyebileceğini görmüş biri o.
 
 ## Aynı ekip, başka bir kart
 
@@ -164,4 +164,4 @@ Birinci sorunun cevabı C: Model bugün hastalık olup olmadığını söylemez,
 
 ## Haftanın Özeti
 
-Bugün geçen haftanın aynadaki yansımasını anlattım. Dil işleme üzerine çalışan bir MIT profesörü 2014'te meme kanseri tanısı aldı, tedavi sırasında hastanedeki verinin kimseye bir şey öğretmeden durduğunu gördü ve iyileşince araştırma alanını değiştirdi. Radyolog bir meslektaşı ve doktora öğrencisiyle birlikte, mamografiden beş yıla kadar olan kanser riskini tahmin eden bir model geliştirdi; model geleneksel hesaplardan daha isabetli çıktı ve farklı ırklarda aynı doğrulukla çalıştı. Sistemi bitirince kendi eski filmlerine baktı ve makinenin kanserini tanıdan en az iki yıl önce görebildiğini söyledi. Ama hikâye bitmedi: Model bugün yüzden fazla hastanede sınanıyor, rutin bakıma ise henüz girmedi. Bir aracın çalıştığını göstermek yolun yarısı; öbür yarısı insanlardan, kurumlardan ve güvenden geçiyor.
+Bugün geçen haftanın aynadaki yansımasını anlattım. Dil işleme üzerine çalışan bir MIT profesörü 2014'te meme kanseri tanısı aldı, tedavi sırasında hastanedeki verinin kimseye bir şey öğretmeden durduğunu gördü ve iyileşince araştırma alanını değiştirdi. Radyolog bir meslektaşı ve doktora öğrencisiyle birlikte, mamografiden beş yıla kadar olan kanser riskini tahmin eden bir model geliştirdi; model geleneksel hesaplardan daha isabetli çıktı ve farklı ırklarda aynı doğrulukla çalıştı. Sistemi bitirince kendi eski mamografi görüntülerine baktı ve makinenin kanserini tanıdan en az iki yıl önce görebildiğini söyledi. Ama hikâye bitmedi: Model bugün yüzden fazla hastanede sınanıyor, rutin bakıma ise henüz girmedi. Bir aracın çalıştığını göstermek yolun yarısı; öbür yarısı insanlardan, kurumlardan ve güvenden geçiyor.

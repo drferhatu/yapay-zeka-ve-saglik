@@ -23,9 +23,9 @@ Yansı gerekmiyor. Yirmi dakika hikâye, on dakika sohbet. Tam metin ve kaynakla
 - Ad notu: Mirai, Japoncada "gelecek" (未来). Burada 3 dakikalık videoyu izlet (Hafta 11 sayfasında gömülü; İngilizce, altyazı açılabilir).
 - Laboratuvarın adı sorulursa: "MIT Abdul Latif Jameel Clinic for Machine Learning in Health". 17 Eylül 2018'de MIT ile Community Jameel kurdu. Community Jameel'in kurucusu Mohammed Abdul Latif Jameel, MIT 1978 mezunu; Abdul Latif Jameel babasının adı, 1945'te Suudi Arabistan'da aile şirketini kuran iş insanı (ölümü 1993). "Klinik" adına rağmen hasta bakılmıyor, araştırma merkezi. CSAIL ise bir kişi adı değil: Computer Science and Artificial Intelligence Laboratory, 2003'te iki laboratuvarın birleşmesiyle.
 
-## Üçüncü perde: kendi filmleri ve bitmeyen son (6 dk)
+## Üçüncü perde: kendi mamografi görüntüleri ve bitmeyen son (6 dk)
 - Sistemi bitirince kendi eski mamografilerine bakıyor: "Kanserimin, tanımdan en az iki yıl önce makineler tarafından görüldüğü gayet açıktı."
-- Dürüstlük notu (söyle): Bu yayımlanmış bir bulgu değil, kendi filmleri hakkındaki sözü; tek hasta, geriye dönük bakış.
+- Dürüstlük notu (söyle): Bu yayımlanmış bir bulgu değil, kendi görüntüleri hakkındaki sözü; tek hasta, geriye dönük bakış.
 - Halicin kartını hatırlat: O çalışmanın iki kıdemli yazarından biri Barzilay (Cell 2020). MacArthur 2017; 1 milyon dolarlık yapay zeka ödülü.
 - Bugün (WBUR, Mayıs 2026): Mirai hâlâ esas olarak araştırma aşamasında; 100'den fazla hastanede sınanıyor, ABD'de rutin bakımda değil. Nedenler: maliyet, kurulum, sigorta, yavaş kılavuzlar.
 - Sözü: "Yapay zeka çok hızlı değişiyor, kılavuzların güncellenmesi ise çok daha yavaş."
