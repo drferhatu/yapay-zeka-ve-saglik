@@ -49,6 +49,15 @@ resources:
   - title: "WBUR, 6 Mayıs 2026: AI can detect breast cancer risk before humans. Why it may take hospitals a while to adopt the tech"
     url: "https://www.wbur.org/news/2026/05/06/artificial-intelligence-doctors-radiology-cancer-detection"
     note: "Modelin bugünkü durumu ve kliniğe girişinin neden yavaş olduğu."
+  - title: "Video: Mirai | Predicting breast cancer risk years in advance with AI (MIT Jameel Clinic, 2026)"
+    url: "https://www.youtube.com/watch?v=-qKNs2mrqAk"
+    note: "Ekibin üç dakikalık tanıtım videosu; Mirai adının anlamı açıklamasında yazıyor."
+  - title: "MIT News, 17 Eylül 2018: Abdul Latif Jameel Clinic for Machine Learning in Health at MIT"
+    url: "https://news.mit.edu/2018/abdul-latif-jameel-clinic-machine-learning-health-0917"
+    note: "Jameel Clinic'in kuruluş duyurusu; adın ve kurucuların kaynağı."
+  - title: "MIT Jameel Clinic: Hakkında"
+    url: "https://jclinic.mit.edu/about/"
+    note: "Merkezin kendi tanıtımı ve amacı."
   - title: "MIT News, 20 Şubat 2020: Artificial intelligence yields new antibiotic"
     url: "https://news.mit.edu/2020/artificial-intelligence-identifies-new-antibiotic-0220"
     note: "Halicin çalışması; Barzilay ve Collins'in kıdemli yazar olduğu haber."
@@ -85,6 +94,22 @@ Bunun için veriye ihtiyacı vardı ve veriye ulaşmak başlı başına bir iş 
 Bence bu çalışmanın en kıymetli bulgusu ise başka bir satırda. Eski risk hesaplarının çoğu beyaz kadınların verisiyle geliştirilmişti ve başka ırklarda belirgin biçimde daha kötü çalışıyordu. Yeni model beyaz ve siyah kadınlarda aynı doğrulukla çalıştı. Kart oyununda konuştuğumuz bir şeyi hatırlayın: Bir model bir grupta iyi çalışıyor diye herkeste iyi çalıştığını varsayamayız; bunun ayrıca sınanması gerekir. Bu ekip sınadı.
 
 2021'de modelin geliştirilmiş hâlini yayımladılar ve adını Mirai koydular. Bu kez iki yüz binden fazla tetkikle eğitildi ve yalnızca kendi hastanelerinde değil, İsveç'te Karolinska'da ve Tayvan'da Chang Gung Memorial hastanesinde de sınandı. Kendi hastanelerinin verisinde, yüksek riskli gruplarda, klinikte kullanılan standart risk hesabına göre gelecekteki kanser tanılarının neredeyse iki katını önceden belirledi; farklı ırklarda, yaş gruplarında ve meme yoğunluklarında da benzer doğrulukla çalıştı.
+
+Adını da bilerek seçmişler: Mirai, Japoncada "gelecek" demek (未来). Bir mamografiye bakıp bugünü değil, beş yıl sonrasını söylemeye çalışan bir model için yerinde bir isim. Ekibin kendi hazırladığı üç dakikalık tanıtım videosunu derste birlikte izliyoruz; İngilizce, ama altyazıyı açabilirsiniz.
+
+<figure style="margin:1.5rem 0">
+  <div style="position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid #e3ddd2;background:#10262e">
+    <iframe src="https://www.youtube-nocookie.com/embed/-qKNs2mrqAk" title="Mirai: Meme kanseri riskini yıllar öncesinden yapay zeka ile tahmin etmek (MIT Jameel Clinic)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+  </div>
+  <figcaption style="margin-top:.5rem;font-size:.85rem;color:#6a838b">Mirai | Predicting breast cancer risk years in advance with AI. MIT Jameel Clinic, 29 Haziran 2026, 3 dakika. <a href="https://www.youtube.com/watch?v=-qKNs2mrqAk" target="_blank" rel="noopener">YouTube'da aç</a></figcaption>
+</figure>
+
+> [!not] Adların hikâyesi
+> **Mirai.** Japonca "gelecek" (未来). Modelin yaptığı iş adında yazıyor.
+>
+> **Jameel Clinic.** Modelin geliştirildiği yerin tam adı "MIT Abdul Latif Jameel Clinic for Machine Learning in Health", kısaca Jameel Clinic. 17 Eylül 2018'de MIT ile Community Jameel adlı sosyal girişim tarafından birlikte kuruldu. Community Jameel'in kurucusu ve başkanı Mohammed Abdul Latif Jameel, MIT'nin 1978 mezunu. Abdul Latif Jameel ise onun babasının adı: 1945'te Suudi Arabistan'da aynı adı taşıyan şirketi kuran ve 1993'teki ölümüne kadar yöneten iş insanı. Klinik, MIT'de bu adı taşıyan dördüncü merkez; ötekiler yoksullukla mücadele, su ve gıda sistemleri ve dünya eğitimi üzerine çalışıyor. Adındaki "klinik" sizi yanıltmasın: Hasta bakılan bir yer değil, sağlık için yapay zeka araçları geliştiren bir araştırma merkezi. Barzilay bu merkezin yapay zeka tarafının başında.
+>
+> **CSAIL.** Barzilay'ın bağlı olduğu laboratuvarın adı bir kişiden gelmiyor; "Computer Science and Artificial Intelligence Laboratory" sözcüklerinin baş harfleri. 2003'te MIT'nin bilgisayar bilimi laboratuvarı ile yapay zeka laboratuvarının birleşmesiyle kuruldu; kökleri 1963'e uzanıyor.
 
 > [!tanim] Saptamak ile tahmin etmek
 > Saptama, "şu an hastalık var mı" sorusuna cevap verir; geçen haftaki retinopati sistemi bunu yapıyordu. Risk tahmini ise "ileride hastalık gelişme olasılığı ne" sorusuna cevap verir ve sonucu bir tanı değil, bir olasılıktır. Yüksek risk çıkan kişi hasta değildir; daha sık izlenmesi gereken kişidir.
