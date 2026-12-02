@@ -12,7 +12,7 @@ const statusLabel = s && s.status !== 'normal' ? STATUS_LABEL[s.status] : '';
 ---
 <a
   href={weekHref(week.data.week)}
-  class="group relative flex h-full flex-col rounded-2xl border border-line bg-white p-5 shadow-soft transition-all hover:-translate-y-0.5 hover:border-line-2 hover:shadow-lift focus-visible:outline-accent"
+  class="group relative flex h-full flex-col rounded-2xl border border-line bg-surface p-5 shadow-soft transition-all hover:-translate-y-0.5 hover:border-line-2 hover:shadow-lift focus-visible:outline-accent"
   style={`--mod:${moduleColorVar(m)}`}
 >
   <span class="absolute inset-y-5 left-0 w-[3px] rounded-r bg-[var(--mod)]" aria-hidden="true"></span>

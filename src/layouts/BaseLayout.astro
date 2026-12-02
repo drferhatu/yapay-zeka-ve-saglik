@@ -28,6 +28,17 @@ const ogImage = new URL(href('/og.png'), Astro.site);
     <link rel="icon" href={href('/favicon.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={href('/apple-touch-icon.png')} />
     <meta name="theme-color" content="#faf8f4" />
+    <script is:inline>
+      // Sayfa boyanmadan önce kayıtlı temayı uygula (titreme olmasın). Varsayılan: açık.
+      (function () {
+        try {
+          if (localStorage.getItem('tema') === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', '#0e181c');
+          }
+        } catch (e) {}
+      })();
+    </script>
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />

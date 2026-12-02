@@ -16,7 +16,7 @@ const KIND = { bilgi: ['Bilgi', 'bg-brand-soft text-brand'], onemli: ['Önemli',
     {rendered.length === 0 && <p class="text-ink-2">Henüz duyuru yok.</p>}
     <ol class="space-y-6">
       {rendered.map(({ a, C }) => (
-        <li class="rounded-2xl border border-line bg-white p-6 shadow-soft">
+        <li class="rounded-2xl border border-line bg-surface p-6 shadow-soft">
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <span class:list={['rounded-full px-2.5 py-0.5 font-semibold', KIND[a.data.kind][1]]}>{KIND[a.data.kind][0]}</span>
             {a.data.pinned && <span class="rounded-full bg-paper-2 px-2.5 py-0.5 font-semibold text-ink-2">Sabit</span>}

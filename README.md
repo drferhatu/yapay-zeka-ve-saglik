@@ -254,6 +254,10 @@ Kanallar `course.json → channels` dizisinde. Bağlantı değişirse karekodu y
 
 İçeriği doğrudan GitHub web arayüzünden de düzenleyebilirsiniz; kaydettiğinizde site birkaç dakika içinde yenilenir.
 
+## Koyu tema
+
+Üst menüdeki ay/güneş düğmesi `<html data-theme="dark">` özniteliğini açıp kapatır; seçim tarayıcıda `localStorage` içinde `tema` anahtarıyla saklanır, varsayılan açık temadır. Renklerin tamamı `src/styles/global.css` içindeki değişkenlerden gelir; koyu karşılıkları aynı dosyada `:root[data-theme="dark"]` bloğundadır. Yeni bileşen yazarken `bg-white` yerine `bg-surface`, sabit renk kodu yerine tema değişkeni kullanın. Karekodlar her iki temada beyaz zeminde kalır. Araçlar ve gömülü defterler kendi sayfalarında açık temalıdır.
+
 ## Bakım notları
 
 - Yayına almadan önce: `npm run build && python scripts/validate_content.py`.

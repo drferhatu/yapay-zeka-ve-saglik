@@ -16,7 +16,7 @@ const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.d
       <p class="mb-6 text-ink-2">Colab için kurulum gerekmez. Kendi bilgisayarınızda Python ve yapay zeka araçlarıyla çalışmak isteyenler için adım adım rehberler.</p>
       <ul class="grid gap-4 md:grid-cols-2">
         {guides.map((g) => (
-          <li><a href={href(`/rehber/${g.id}`)} class="group block h-full rounded-2xl border border-line bg-white p-6 shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-lift">
+          <li><a href={href(`/rehber/${g.id}`)} class="group block h-full rounded-2xl border border-line bg-surface p-6 shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-lift">
             <p class="font-display text-xl font-semibold text-ink group-hover:text-brand">{g.data.title}</p>
             <p class="mt-2 text-sm leading-relaxed text-ink-2">{g.data.description}</p>
             <span class="mt-4 inline-block text-sm font-semibold text-brand">Rehberi aç →</span></a></li>
@@ -28,7 +28,7 @@ const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.d
       <h2 id="kitaplar" class="display text-2xl md:text-3xl mb-6">Ders kitapları</h2>
       <ul class="grid gap-4 md:grid-cols-2">
         {course.textbooks.map((b) => (
-          <li class="flex gap-5 rounded-2xl border border-line bg-white p-6 shadow-soft">
+          <li class="flex gap-5 rounded-2xl border border-line bg-surface p-6 shadow-soft">
             <span class="grid h-24 w-16 shrink-0 place-items-center rounded-md bg-ink text-paper font-display text-2xl" aria-hidden="true">{b.title[0]}</span>
             <div>
               <p class="font-display text-xl font-semibold leading-snug text-ink">{b.title}</p>
@@ -48,7 +48,7 @@ const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.d
       <p class="mb-6 text-ink-2">Hepsi ücretsiz ve açık kaynak; tarayıcıda Colab üzerinde çalışır.</p>
       <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {course.software.map((s) => (
-          <li><a href={s.url} target="_blank" rel="noopener" class="block h-full rounded-xl border border-line bg-white p-4 transition-colors hover:border-ink">
+          <li><a href={s.url} target="_blank" rel="noopener" class="block h-full rounded-xl border border-line bg-surface p-4 transition-colors hover:border-ink">
             <p class="font-semibold text-ink">{s.name}</p><p class="mt-1 text-sm text-ink-2">{s.desc}</p></a></li>
         ))}
       </ul>
@@ -57,7 +57,7 @@ const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.d
     {course.resources.map((g) => (
       <section aria-labelledby={g.group}>
         <h2 id={g.group} class="display text-2xl md:text-3xl mb-6">{g.group}</h2>
-        <ul class="divide-y divide-line rounded-2xl border border-line bg-white">
+        <ul class="divide-y divide-line rounded-2xl border border-line bg-surface">
           {g.items.map((r) => (
             <li class="flex flex-col gap-1 p-5 sm:flex-row sm:items-baseline sm:justify-between">
               <div><a href={r.url} target="_blank" rel="noopener" class="font-semibold text-ink hover:text-brand hover:underline">{r.name}</a><p class="text-sm text-ink-2">{r.desc}</p></div>

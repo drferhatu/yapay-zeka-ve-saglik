@@ -10,6 +10,7 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   --color-paper: #faf8f4;
+  --color-surface: #ffffff;
   --color-paper-2: #f2eee6;
   --color-ink: #10262e;
   --color-ink-2: #34515b;
@@ -37,8 +38,59 @@
   --mod-indigo: #3b4cc0;
   --mod-cyan: #0b7a8f;
   --mod-emerald: #1f7a4d;
+  --on-mod: #ffffff;                 /* modül rengi üstündeki yazı */
+  --callout-warn-bg: #fffaf7;
+  --callout-why-bg: #fffcf5;
+  --grid-line: rgb(16 38 46 / 0.045);
   color-scheme: light;
 }
+
+/* ------------------------------------------------------------------
+   Koyu tema: <html data-theme="dark">. Düğme Header.astro içinde;
+   seçim tarayıcıda saklanır (localStorage 'tema'). Varsayılan açık temadır.
+------------------------------------------------------------------- */
+:root[data-theme="dark"] {
+  --color-paper: #0e181c;
+  --color-paper-2: #15242a;
+  --color-surface: #19292f;
+  --color-ink: #e9f0f2;
+  --color-ink-2: #bccbd0;
+  --color-ink-3: #8ba1a8;
+  --color-line: #263a41;
+  --color-line-2: #3a545e;
+  --color-brand: #6cc3d5;
+  --color-brand-2: #8fd6e4;
+  --color-brand-soft: #17353d;
+  --color-accent: #ff7d55;
+  --color-accent-soft: #3b2118;
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.6);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.35), 0 18px 40px -16px rgb(0 0 0 / 0.7);
+  --mod-teal: #4fd1c5;
+  --mod-blue: #7fb2f0;
+  --mod-violet: #b39df0;
+  --mod-amber: #e3b25a;
+  --mod-rose: #f08aa3;
+  --mod-indigo: #9aa5f5;
+  --mod-cyan: #5cc8dc;
+  --mod-emerald: #5fd39a;
+  --on-mod: #0e181c;
+  --callout-warn-bg: #2a1c16;
+  --callout-why-bg: #2a2415;
+  --grid-line: rgb(233 240 242 / 0.05);
+  color-scheme: dark;
+}
+/* Kod blokları: Shiki çift tema */
+:root[data-theme="dark"] .astro-code,
+:root[data-theme="dark"] .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+}
+:root[data-theme="dark"] .prose-lesson img { opacity: 0.92; }
+/* Tema düğmesi simgeleri */
+.theme-toggle .icon-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after { transition: background-color .25s ease, border-color .25s ease, color .25s ease !important; }
 
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
@@ -78,8 +130,8 @@ body {
 /* İnce kağıt dokusu (hero) */
 .grid-paper {
   background-image:
-    linear-gradient(to right, rgb(16 38 46 / 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(16 38 46 / 0.045) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 32px 32px;
   mask-image: radial-gradient(ellipse at 60% 40%, black 30%, transparent 75%);
 }
@@ -106,14 +158,14 @@ body {
 .prose-lesson li > p { margin: 0; }
 .prose-lesson blockquote:not(.callout) { @apply border-l-2 border-accent pl-5 italic text-ink-2; }
 .prose-lesson code { @apply font-mono text-[0.9em] bg-paper-2 border border-line rounded px-1.5 py-0.5 text-ink; }
-.prose-lesson pre { @apply rounded-xl border border-line bg-white p-4 overflow-x-auto text-sm leading-relaxed shadow-soft; }
+.prose-lesson pre { @apply rounded-xl border border-line bg-surface p-4 overflow-x-auto text-sm leading-relaxed shadow-soft; }
 .prose-lesson pre code { @apply bg-transparent border-0 p-0 text-[0.9em]; }
 .prose-lesson hr { @apply border-line my-12; }
 .prose-lesson table { @apply w-full text-sm border-collapse; }
 .prose-lesson th { @apply text-left font-semibold border-b-2 border-line-2 py-2 pr-4; }
 .prose-lesson td { @apply border-b border-line py-2 pr-4 text-ink-2 align-top; }
 .prose-lesson img { @apply rounded-xl border border-line; }
-.prose-lesson details { @apply rounded-xl border border-line bg-white px-5 py-3; }
+.prose-lesson details { @apply rounded-xl border border-line bg-surface px-5 py-3; }
 .prose-lesson summary { @apply cursor-pointer font-semibold text-ink; }
 .prose-lesson details[open] summary { @apply mb-3 pb-3 border-b border-line; }
 
@@ -125,7 +177,7 @@ body {
   display: inline-flex; align-items: center; gap: 0.35rem;
   min-height: 2rem; padding: 0.25rem 0.65rem;
   font: 600 0.75rem/1 var(--font-sans);
-  color: var(--color-ink-2); background: #fff;
+  color: var(--color-ink-2); background: var(--color-surface);
   border: 1px solid var(--color-line-2); border-radius: 0.5rem;
   cursor: pointer; transition: border-color .15s, color .15s, background-color .15s;
 }
@@ -135,14 +187,14 @@ body {
 @media print { .copy-btn { display: none; } .code-block > pre { padding-right: 1rem; } }
 
 /* Uyarı kutuları (remark-callouts) */
-.callout { @apply rounded-xl px-5 py-4 border-l-4 bg-white shadow-soft not-italic; }
+.callout { @apply rounded-xl px-5 py-4 border-l-4 bg-surface shadow-soft not-italic; }
 .callout > * + * { margin-top: 0.5em; }
 .callout p { @apply text-ink-2; }
 .callout-title { @apply !mt-0 text-xs font-bold uppercase tracking-[0.12em] flex items-center gap-2 before:content-[''] before:size-2 before:rounded-full before:bg-current; }
 .callout-note { border-color: var(--color-brand-2); } .callout-note .callout-title { color: var(--color-brand-2); }
-.callout-warn { border-color: var(--color-accent); background: #fffaf7; } .callout-warn .callout-title { color: var(--color-accent); }
+.callout-warn { border-color: var(--color-accent); background: var(--callout-warn-bg); } .callout-warn .callout-title { color: var(--color-accent); }
 .callout-example { border-color: var(--mod-rose); } .callout-example .callout-title { color: var(--mod-rose); }
-.callout-why { border-color: var(--mod-amber); background: #fffcf5; } .callout-why .callout-title { color: var(--mod-amber); }
+.callout-why { border-color: var(--mod-amber); background: var(--callout-why-bg); } .callout-why .callout-title { color: var(--mod-amber); }
 .callout-where { border-color: var(--mod-emerald); } .callout-where .callout-title { color: var(--mod-emerald); }
 .callout-def { border-color: var(--mod-violet); } .callout-def .callout-title { color: var(--mod-violet); }
 
@@ -151,6 +203,6 @@ body {
 
 /* Pagefind arama arayüzü teması */
 .pagefind-ui { --pagefind-ui-scale: 0.9; --pagefind-ui-primary: var(--color-brand); --pagefind-ui-text: var(--color-ink);
-  --pagefind-ui-background: #fff; --pagefind-ui-border: var(--color-line-2); --pagefind-ui-tag: var(--color-paper-2);
+  --pagefind-ui-background: var(--color-surface); --pagefind-ui-border: var(--color-line-2); --pagefind-ui-tag: var(--color-paper-2);
   --pagefind-ui-border-width: 1px; --pagefind-ui-border-radius: 12px; --pagefind-ui-font: var(--font-sans); }
 .pagefind-ui mark { @apply bg-accent-soft text-ink rounded px-0.5; }

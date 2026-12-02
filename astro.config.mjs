@@ -19,7 +19,7 @@ export default defineConfig({
   markdown: {
     remarkPlugins: [remarkCallouts],
     rehypePlugins: [[rehypeBaseLinks, { base }]],
-    shikiConfig: { theme: 'github-light', wrap: true },
+    shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' }, wrap: true },
   },
   vite: { plugins: [tailwindcss()] },
 });

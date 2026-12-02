@@ -23,7 +23,7 @@ const tools = [
     <ul class="grid gap-5 md:grid-cols-2">
       {tools.map((t) => (
         <li>
-          <a href={href(`/araclar/${t.slug}`)} class="group flex h-full flex-col rounded-2xl border border-line bg-white p-6 shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-lift">
+          <a href={href(`/araclar/${t.slug}`)} class="group flex h-full flex-col rounded-2xl border border-line bg-surface p-6 shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-lift">
             <p class="eyebrow">Hafta {t.week}</p>
             <h2 class="mt-2 font-display text-2xl font-semibold text-ink group-hover:text-brand">{t.title}</h2>
             <p class="mt-2 text-[15px] leading-relaxed text-ink-2">{t.desc}</p>
