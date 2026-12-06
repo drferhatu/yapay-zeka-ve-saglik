@@ -38,3 +38,7 @@ instructions.md
 
 # defterlerin gömülü görünümü derlemede üretilir (scripts/build_notebooks.py)
 public/notebooks/
+
+# proje hafızası ve çalışma günlüğü (yerelde kalır)
+CLAUDE.md
+GUNLUK.md

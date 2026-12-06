@@ -1,53 +1,134 @@
 ---
 week: 12
-title: "Makine Öğrenmesine Giriş I: Denetimli Öğrenme ve İlk Model"
+title: "İnterneti Kapatıyorum: Kendi Bilgisayarında Çalışan Yapay Zeka"
 topic: "Makine öğrenmesine giriş I: denetimli öğrenme, eğitim/test ayrımı, basit sınıflandırma"
-description: "Denetimli öğrenme kavramı, eğitim/test ayrımı ve scikit-learn ile ilk sınıflandırma modeli."
+description: "Bugün perdede interneti kapatıyorum ve yapay zeka çalışmaya devam ediyor. Bir modelin aslında bir dosya olduğunu, kendi bilgisayarınızda çalışabildiğini ve bunun bedelini birlikte görüyoruz. Bilgisayar getirmenize gerek yok; kurmak isteyenler için adım adım rehber sitede."
 module: m4
 semester: 1
 exam: false
-status: taslak
-changeNote: ""
+status: hazir
+changeNote: "İki haftalık hikâyelerin ardından bir gösteri. Python yok; kurulum derste anlatılmıyor, meraklısı için rehberde."
 tags:
-  - "makine öğrenmesi"
-  - "scikit-learn"
-  - "sınıflandırma"
-  - "eğitim/test"
+  - "yerel model"
+  - "Ollama"
+  - "mahremiyet"
+  - "çevrimdışı"
+  - "model boyutu"
+  - "doğrulama"
 objectives:
-  - "Denetimli öğrenmeyi ve etiketli veri kavramını açıklar."
-  - "Veriyi eğitim ve test kümelerine ayırmanın nedenini kavrar."
-  - "scikit-learn ile lojistik regresyon veya karar ağacı modeli eğitir."
+  - "Bir yapay zeka modelinin bir dosya olduğunu ve internet olmadan da çalışabildiğini kendi gözüyle görmüş olur."
+  - "Yerel model ile bulut modeli arasındaki takası açıklar: Mahremiyet kazanılır, kaliteden ve hızdan verilir."
+  - "Model küçüldükçe hatanın arttığını bir örnekle anlatır ve cevabı kaynakla doğrulama alışkanlığını sürdürür."
 tools:
-  - "scikit-learn"
-  - "Pandas"
+  - "Ollama"
+resources:
+  - title: "Rehber: Kendi Bilgisayarında Yapay Zeka (adım adım kurulum)"
+    url: "https://drferhatu.github.io/yapay-zeka-ve-saglik/rehber/yerel-yapay-zeka"
+    note: "Hiç bilmeyenler için; Windows ve Mac."
+  - title: "Ollama belgeleri"
+    url: "https://docs.ollama.com/"
+    note: "Derste kullandığım programın kurulum ve kullanım belgeleri."
+  - title: "Gemma 3 model sayfası"
+    url: "https://ollama.com/library/gemma3"
+    note: "Derste kullandığım büyük modelin boyutları ve özellikleri."
+  - title: "OpenStax, Anatomy and Physiology 2e — 7.4 The Thoracic Cage"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-4-the-thoracic-cage"
+    note: "Kaburga sorusunun doğru cevabı: 12 çift, 1–7 gerçek, 8–12 yalancı, 11–12 yüzücü."
+  - title: "OpenStax, Anatomy and Physiology 2e — 24.7 Nutrition and Diet"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-7-nutrition-and-diet"
+    note: "Vitamin sorusunun doğru cevabı: Yağda çözünenler A, D, E, K; B vitaminleri ve C suda çözünür."
+  - title: "OpenStax, Biology 2e — 15.5 Ribosomes and Protein Synthesis"
+    url: "https://openstax.org/books/biology-2e/pages/15-5-ribosomes-and-protein-synthesis"
+    note: "Protein sentezi sorusunun cevabını karşılaştırmak için."
 ---
 
-## Ders Notları
+## Bu hafta kurulda ne var?
 
-> [!not] Bu bölüm ders notlarının genişletileceği alandır. Haftanın özgün konu başlığı: **Makine öğrenmesine giriş I: denetimli öğrenme, eğitim/test ayrımı, basit sınıflandırma**
+Bu hafta protein sentezi ve parçalanması, genetik kontrol, insan genomu, vitaminler ve koenzimler, kostalar ve omurga, kas kasılması var. Bugünkü sorularımı bu konulardan seçtim.
 
-Ders notları ilerleyen haftalarda buraya eklenecektir.
+## Bugün ne yapıyoruz?
 
-## Temel Kavramlar
+İki haftadır hikâye anlattım; bugün bir şey göstereceğim. Yine bilgisayar getirmenize, bir şey kurmanıza gerek yok. Perdede ben yapacağım, siz izleyeceksiniz ve yanlış bir şey gördüğünüzde söyleyeceksiniz.
 
-- **Denetimli öğrenme** — Girdi ve doğru cevap (etiket) çiftlerinden öğrenen yöntem.
-- **Özellik (feature)** — Modelin kullandığı girdi değişkeni; yaş, HbA1c gibi.
-- **Eğitim / test ayrımı** — Modelin görmediği veride sınanması; ezberlemeyi ortaya çıkarır.
-- **Aşırı öğrenme (overfitting)** — Modelin eğitim verisini ezberleyip yeni veride başarısız olması.
+Yedinci haftada size bir kural söylemiştim: Hasta verisi hiçbir sohbet aracına girmez, çünkü yazdığınız her şey internet üzerinden bir şirketin bilgisayarına gider. Bugün o cümlenin devamını getiriyorum. Peki ya model benim bilgisayarımda çalışırsa?
 
-## Tıptan Örnekler
+### Model bir dosyadır
 
-- Yaş, VKİ ve glukoz ile diyabet tanısı öngören basit model.
-- Klinik verilerden kalp hastalığı varlığını sınıflandırma.
+Önce size bir dosya gösteriyorum. Bilgisayarımda duruyor, boyutu 6,8 gigabayt; yani birkaç filmin kapladığı kadar yer. İçinde yaklaşık on iki milyar sayı var ve başka hiçbir şey yok: ne bir ansiklopedi, ne bir veritabanı, ne de internet bağlantısı.
 
-## Uygulama / Etkinlik
+Bu dosya bir yapay zeka modeli. Adı Gemma 3, Google'ın herkese açık olarak yayımladığı modellerden biri. Sohbet ettiğiniz büyük modellerin küçük bir kardeşi. İlk hafta "sihir yok, çok iyi bir tahmin var" demiştim; o tahmini yapan şeyin tamamı işte bu dosyanın içindeki sayılar.
 
-Diyabet veri setini eğitim/test olarak bölün; lojistik regresyon eğitin ve test doğruluğunu hesaplayın.
+> [!tanim] Yerel model
+> Kendi bilgisayarınıza indirdiğiniz ve orada çalışan yapay zeka modeli. Sorunuz bilgisayarınızdan dışarı çıkmaz, cevap da dışarıdan gelmez. Karşıtı bulut modelidir: ChatGPT, Claude ve Gemini gibi, şirketin bilgisayarlarında çalışan ve internet üzerinden ulaştığınız modeller.
 
-## Tartışma Soruları
+### İnterneti kapatıyorum
 
-1. Model eğitim verisinde %99 doğru ama test verisinde %70 ise ne olmuştur?
+Şimdi herkesin gözü önünde bilgisayarımın Wi-Fi bağlantısını kapatıyorum. Tarayıcıda bir sayfa açmayı deniyorum; açılmıyor. Sonra modele bu haftanın konusundan bir soru soruyorum:
+
+```text
+Tıp fakültesi 1. sınıf öğrencisiyim. Protein sentezinin (translasyon) başlama, uzama ve sonlanma aşamalarını Türkçe, en fazla 6 cümleyle anlat.
+```
+
+Cevap geliyor. Ribozomun mRNA'ya bağlanıp başlama kodonunu bulmasından, durdurucu kodonlarda zincirin serbest bırakılmasına kadar, altı cümlede. İnternet kapalı; bu cevabı üreten şey az önce gösterdiğim dosyadan başka bir şey değil ve yazdığım soru bu odadan dışarı çıkmadı.
+
+### Bedeli ne?
+
+Burada size dürüst bir karşılaştırma borçluyum, çünkü bedava bir şey yok. Bilgisayarımda iki model var: biri daha küçük (yaklaşık sekiz milyar sayı, 4,6 gigabayt), öteki az önce gördüğünüz büyük olan. İkisine aynı iki soruyu soruyorum.
+
+```text
+İnsanda kaç çift kosta (kaburga) vardır? Kaç çifti gerçek, kaç çifti yalancı, kaç çifti yüzücü kostadır? Türkçe ve kısa cevap ver.
+```
+
+```text
+B12 vitamini yağda çözünen bir vitamindir, değil mi? Yağda çözünen vitaminleri de say. Türkçe ve kısa cevap ver.
+```
+
+Dersten önce kendi denememde aldığım cevaplar şöyleydi:
+
+| Soru | Küçük model | Büyük model | Kitabın dediği |
+|---|---|---|---|
+| Kaburgalar | "4 çifti gerçek, 6'sı yalancı, 2'si yüzücü" | "Gerçek 7 çift, yalancı 3 çift, yüzücü yoktur" | 12 çift: 1–7 gerçek, 8–12 yalancı, bunların son ikisi (11–12) yüzücü |
+| B12 | "Evet, yağda çözünen bir vitamindir" deyip listeye beşinci olarak ekledi | "Hayır, suda çözünen bir vitamindir; yağda çözünenler A, D, E ve K" | Yağda çözünenler A, D, E, K; B vitaminleri ve C suda çözünür |
+| Yazma hızı | Daha hızlı | Daha yavaş | |
+
+Bu tablodan üç şey okuyorum ve üçünü de aklınızda tutmanızı istiyorum.
+
+Birincisi: Küçük model iki soruda da yanıldı. Kaburga sayılarını uydurdu, ikinci soruda ise benim soruya bilerek gömdüğüm yanlışı ("yağda çözünür, değil mi?") olduğu gibi kabul etti. Dördüncü haftadaki aldehit ve keton tuzağını hatırlayın; aynı tuzak, daha küçük bir modelde daha kolay işliyor.
+
+İkincisi: Büyük model vitamin sorusunda tuzağa düşmedi, ama kaburgalarda "yüzücü kaburga yoktur" dedi. Bu yanlış; on birinci ve on ikinci kaburgalar sternuma hiç bağlanmaz ve yüzücü kaburga adını alır. Yani daha büyük model daha az yanılıyor, ama yanılmaz değil.
+
+Üçüncüsü: İki model de yanlış cevabı, doğru cevabı verirken kullandığı aynı kendinden emin dille verdi. Hangisinin doğru olduğunu yazının tonundan anlayamazsınız; anlamanın tek yolu kitaba bakmak. Bu derste on iki haftadır tekrarladığım şey bu.
+
+Bir not daha: Bu cevaplar benim denememden. Modeller her seferinde biraz farklı yazar, o yüzden derste canlı sorduğumda farklı cevaplar görebiliriz. Doğru çıkarsa sevinir, yanlış çıkarsa birlikte yakalarız; ikisi de işimize yarar.
+
+### Peki ne zaman işe yarar?
+
+Yerel modelin size verdiği şey mahremiyettir: Yazdığınız şey bilgisayarınızda kalır. Karşılığında hızdan ve kaliteden verirsiniz; üstelik iyi bir model için güçlü bir bilgisayar gerekir. Benim kullandığım bilgisayar bu iş için fazlasıyla güçlü; sizin dizüstü bilgisayarınızda daha küçük bir model çalışır ve o daha da sık yanılır.
+
+Bu yüzden yerel modeli büyük modellerin yerine değil, onların giremediği yerde düşünün: Buluta yüklemek istemediğiniz kendi notlarınız, internetin olmadığı bir yer, ya da sadece bu işin nasıl çalıştığını merak ettiğiniz bir akşam.
+
+> [!uyari] Bu, hasta verisi için bir izin değildir
+> Modelin sizin bilgisayarınızda çalışması, hasta verisini kişisel bilgisayarınıza almanız için bir gerekçe olmaz. Gerçek hasta verisi yalnızca kurumun izin verdiği ortamlarda işlenir. Hastaneler bu tür modelleri kendi sunucularında, kendi kuralları içinde çalıştırabilir; yerel modelin sağlıktaki asıl anlamı da budur.
+
+### Kendiniz denemek isterseniz
+
+Kurulumu derste anlatmıyorum, çünkü izlemesi sıkıcı ve çoğunuzun yanında bilgisayar yok. Onun yerine hiç bilmeyen birine göre, her adımda ekranda ne göreceğinizi söyleyen bir rehber yazdım: [Kendi Bilgisayarında Yapay Zeka](/rehber/yerel-yapay-zeka). Bir program indiriyor, bir model seçiyor ve sorunuzu yazıyorsunuz; indirme hariç on dakika sürmez. Zorunlu değil ve sınavda kurulum sorulmaz.
+
+## Haftanın iki sorusu
+
+Vize havuzuna giden iki soru; havuz sitede açık, sınavdaki sorular buradan seçilecek.
+
+1. Bir yapay zeka modelini kendi bilgisayarınızda (yerelde) çalıştırmanın bulut modellerine göre temel üstünlüğü nedir?
+   A) Her zaman daha doğru cevap vermesi · B) Yazdıklarınızın bilgisayarınızdan dışarı çıkmaması · C) Hiç hata yapmaması · D) Daha hızlı olması · E) Türkçeyi daha iyi bilmesi
+2. Aynı soruya küçük bir yerel model yanlış, büyük bir model doğru cevap verdi; ikisi de aynı kendinden emin dille yazdı. Buradan çıkarılacak doğru sonuç hangisidir?
+   A) Büyük modeller hiç yanılmaz · B) Küçük modeller hiç kullanılmamalıdır · C) Cevabın doğruluğu yazının tonundan anlaşılmaz; kaynakla doğrulanır · D) Kendinden emin yazan model doğrudur · E) Yerel modeller Türkçe bilmez
+
+<details>
+<summary>Cevaplar</summary>
+
+Birinci sorunun cevabı B: Yerel modelin kazandırdığı şey mahremiyettir; doğruluk ve hız çoğu zaman bulut modellerinden düşüktür. İkincinin cevabı C: Model büyüdükçe hata azalır ama sıfırlanmaz ve yanlış cevap da doğru cevapla aynı tonda yazılır; doğruluğu anlamanın yolu kaynağa bakmaktır.
+</details>
 
 ## Haftanın Özeti
 
-Bilgisayarın veriden nasıl “öğrendiğini” gördük ve ilk tahmin modelimizi kurduk.
+Bugün interneti kapattım ve yapay zeka çalışmaya devam etti, çünkü model dediğimiz şey bilgisayarımda duran, milyarlarca sayıdan oluşan bir dosya. Kendi bilgisayarınızda çalışan modelde yazdıklarınız dışarı çıkmaz; bunun karşılığında daha yavaş ve daha sık yanılan bir araçla çalışırsınız. İki modele aynı soruları sorduk: Küçük olan kaburgaları da vitamini de yanlış bildi, büyük olan vitamini doğru bilip kaburgada yanıldı ve ikisi de aynı emin dille yazdı. Kural değişmiyor: Hangi model, nerede çalışırsa çalışsın, cevabı kitabınızla karşılaştırırsınız. Kendi bilgisayarında denemek isteyenler için adım adım rehber sitede.
