@@ -21,6 +21,13 @@ objectives:
   - "Model küçüldükçe hatanın arttığını bir örnekle anlatır ve cevabı kaynakla doğrulama alışkanlığını sürdürür."
 tools:
   - "Ollama"
+links:
+  - title: "Rehber: Kendi Bilgisayarında Yapay Zeka"
+    url: "https://drferhatu.github.io/yapay-zeka-ve-saglik/rehber/yerel-yapay-zeka"
+    note: "Derste gösterdiğim yerel modeli kendi bilgisayarınıza kurmanın adım adım anlatımı. Sitede yeri: Kaynaklar → Kurulum rehberleri."
+  - title: "Ollama: indirme sayfası"
+    url: "https://ollama.com/download"
+    note: "Rehberde kullandığımız ücretsiz programın indirildiği yer."
 resources:
   - title: "Rehber: Kendi Bilgisayarında Yapay Zeka (adım adım kurulum)"
     url: "https://drferhatu.github.io/yapay-zeka-ve-saglik/rehber/yerel-yapay-zeka"
@@ -48,7 +55,7 @@ Bu hafta protein sentezi ve parçalanması, genetik kontrol, insan genomu, vitam
 
 ## Bugün ne yapıyoruz?
 
-İki haftadır hikâye anlattım; bugün bir şey göstereceğim. Yine bilgisayar getirmenize, bir şey kurmanıza gerek yok. Perdede ben yapacağım, siz izleyeceksiniz ve yanlış bir şey gördüğünüzde söyleyeceksiniz.
+İki haftadır hikâye anlattım; bugün bir şey göstereceğim. Yine bilgisayar getirmenize, bir şey kurmanıza gerek yok. Perdede ben yapacağım, siz izleyeceksiniz ve yanlış bir şey gördüğünüzde söyleyeceksiniz. Dersten sonra aynısını kendi bilgisayarında denemek isteyenler için adım adım bir kurulum rehberi yazdım: [Kendi Bilgisayarında Yapay Zeka rehberine buradan gidebilirsiniz](/rehber/yerel-yapay-zeka); bağlantı bu sayfanın sonunda da var.
 
 Yedinci haftada size bir kural söylemiştim: Hasta verisi hiçbir sohbet aracına girmez, çünkü yazdığınız her şey internet üzerinden bir şirketin bilgisayarına gider. Bugün o cümlenin devamını getiriyorum. Peki ya model benim bilgisayarımda çalışırsa?
 
@@ -112,7 +119,18 @@ Bu yüzden yerel modeli büyük modellerin yerine değil, onların giremediği y
 
 ### Kendiniz denemek isterseniz
 
-Kurulumu derste anlatmıyorum, çünkü izlemesi sıkıcı ve çoğunuzun yanında bilgisayar yok. Onun yerine hiç bilmeyen birine göre, her adımda ekranda ne göreceğinizi söyleyen bir rehber yazdım: [Kendi Bilgisayarında Yapay Zeka](/rehber/yerel-yapay-zeka). Bir program indiriyor, bir model seçiyor ve sorunuzu yazıyorsunuz; indirme hariç on dakika sürmez. Zorunlu değil ve sınavda kurulum sorulmaz.
+Kurulumu derste anlatmıyorum, çünkü izlemesi sıkıcı ve çoğunuzun yanında bilgisayar yok. Onun yerine hiç bilmeyen birine göre, her adımda ekranda ne göreceğinizi söyleyen bir rehber yazdım. Bir program indiriyor, bir model seçiyor ve sorunuzu yazıyorsunuz; indirme hariç on dakika sürmez. Zorunlu değil ve sınavda kurulum sorulmaz.
+
+<a href="/yapay-zeka-ve-saglik/rehber/yerel-yapay-zeka" style="display:flex;align-items:center;gap:1rem;margin:1.25rem 0;padding:1.1rem 1.25rem;border:1px solid var(--color-line-2);border-left:5px solid var(--color-accent);border-radius:16px;background:var(--color-surface);color:var(--color-ink);text-decoration:none;box-shadow:var(--shadow-soft)">
+  <span style="flex:1;min-width:0">
+    <span style="display:block;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--color-ink-3)">Adım adım kurulum rehberi</span>
+    <span style="display:block;margin-top:.2rem;font-size:1.15rem;font-weight:700;color:var(--color-ink)">Kendi Bilgisayarında Yapay Zeka</span>
+    <span style="display:block;margin-top:.2rem;font-size:.9rem;color:var(--color-ink-2)">Windows ve Mac için; hiç bilmeyenlere göre, altı adımda.</span>
+  </span>
+  <span style="flex-shrink:0;font-weight:700;color:var(--color-brand);white-space:nowrap">Rehberi aç →</span>
+</a>
+
+Rehberi sonradan aramak isterseniz sitedeki yeri şurası: Sayfanın en üstündeki menüde **Kaynaklar**'a tıklayın; açılan sayfanın en başındaki **Kurulum rehberleri** bölümünde "Kendi Bilgisayarında Yapay Zeka" kartını göreceksiniz. Telefonda menü, sağ üstteki üç çizgili düğmenin içindedir.
 
 ## Haftanın iki sorusu
 
