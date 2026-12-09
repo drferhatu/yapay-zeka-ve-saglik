@@ -25,6 +25,9 @@ links:
   - title: "Rehber: Kendi Bilgisayarında Yapay Zeka"
     url: "https://drferhatu.github.io/yapay-zeka-ve-saglik/rehber/yerel-yapay-zeka"
     note: "Derste gösterdiğim yerel modeli kendi bilgisayarınıza kurmanın adım adım anlatımı. Sitede yeri: Kaynaklar → Kurulum rehberleri."
+  - title: "Dersteki sohbet: Üç modelin karşılaştırması"
+    url: "https://chatgpt.com/share/6b19a68f-2d2c-83eb-8280-5c51f0127c2b"
+    note: "Derste iki yerel modelin kaburga ve B12 cevaplarını ChatGPT ile yan yana koyduğum sohbet. Puanlar temsilidir; bilgiyi yine kitaptan doğrulayın."
   - title: "Ollama: indirme sayfası"
     url: "https://ollama.com/download"
     note: "Rehberde kullandığımız ücretsiz programın indirildiği yer."
@@ -107,6 +110,23 @@ Birincisi: Küçük model iki soruda da yanıldı. Kaburga sayılarını uydurdu
 Üçüncüsü: İki model de yanlış cevabı, doğru cevabı verirken kullandığı aynı kendinden emin dille verdi. Hangisinin doğru olduğunu yazının tonundan anlayamazsınız; anlamanın tek yolu kitaba bakmak. Bu derste on iki haftadır tekrarladığım şey bu.
 
 Bir not daha: Bu cevaplar benim denememden. Modeller her seferinde biraz farklı yazar, o yüzden derste canlı sorduğumda farklı cevaplar görebiliriz. Doğru çıkarsa sevinir, yanlış çıkarsa birlikte yakalarız; ikisi de işimize yarar.
+
+### Derste aldığımız cevaplar ve üçüncü bir göz
+
+Derste iki modelin cevaplarını ChatGPT'ye de veriyorum ve üçünü yan yana koyup karşılaştırmasını istiyorum. O sohbetin tamamı, tablolarıyla birlikte aşağıdaki bağlantıda duruyor.
+
+<a href="https://chatgpt.com/share/6b19a68f-2d2c-83eb-8280-5c51f0127c2b" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:1rem;margin:1.25rem 0;padding:1.1rem 1.25rem;border:1px solid var(--color-line-2);border-left:5px solid var(--color-accent);border-radius:16px;background:var(--color-surface);color:var(--color-ink);text-decoration:none;box-shadow:var(--shadow-soft)">
+  <span style="flex:1;min-width:0">
+    <span style="display:block;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--color-ink-3)">Dersteki sohbet</span>
+    <span style="display:block;margin-top:.2rem;font-size:1.15rem;font-weight:700;color:var(--color-ink)">Üç modelin karşılaştırması</span>
+    <span style="display:block;margin-top:.2rem;font-size:.9rem;color:var(--color-ink-2)">Kaburga ve B12 sorularında iki yerel model ile ChatGPT yan yana.</span>
+  </span>
+  <span style="flex-shrink:0;font-weight:700;color:var(--color-brand);white-space:nowrap">Sohbeti aç →</span>
+</a>
+
+İçinde en sevdiğim ayrıntı büyük modelin kaburga cevabı. Bu sefer "7 çift gerçek, 3 çift yalancı, 1 çift yüzücü" diyor. Toplayın: 7 + 3 + 1 = 11 eder. Oysa aynı cevabın ilk satırında 12 çift kaburga olduğunu yazmıştı. Bir çift kaburgayı kendi cevabının içinde kaybediyor ve bunu fark etmiyor. Anatomiyi hiç bilmeseniz bile bu hatayı yalnızca toplama yaparak yakalarsınız; bir cevabın kendi içinde tutarlı olup olmadığına bakmak, kitaba gitmeden önce yapabileceğiniz ilk kontroldür.
+
+Sohbeti okurken iki şeyi aklınızda tutun. Oradaki puanlar ChatGPT'nin kendi verdiği temsili puanlar ve kendi cevabını da kendisi puanlıyor; bunu kendisi de not ediyor. Oradaki açıklamalar da sonuçta bir modelin yazdığı metin. Kaburgayı da vitamini de yine kitabınızdan doğrularsınız.
 
 ### Peki ne zaman işe yarar?
 
