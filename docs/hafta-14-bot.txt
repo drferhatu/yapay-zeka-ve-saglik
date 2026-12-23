@@ -2,6 +2,11 @@
 
 Süre: yaklaşık 25–30 dakika. Bilgisayar, kurulum, ödev yok. Sayfa: /haftalar/hafta-14
 
+## Sunum Modu
+Sayfada "Panolar" başlığının altındaki turuncu "▶ Sunum Modu" düğmesi tam ekran açar. Sağ ok ya da boşluk ileri, sol ok geri, Esc kapatır. Telefonda alttaki ok düğmeleri.
+Pano sırası (16): 1 beş şirket, 2 sohbet ile bot farkı, 3 üç parça, 4 botun bir günü, 5 trafik ışığı, 6 onay kartı, 7 beş bot tablosu, 8 Spark ve Agent, 9 dört adım, 10 dersler için üç görev, 11 tekrar, kaynak, gündelik iş, 12 altı kural, 13 iki risk, 14 aklınızda kalsın, 15–16 haftanın iki sorusu (seçeneğe basınca cevap açılır).
+Sınıfa soru olan panolar: 2 ("ilk hangi işi verirdiniz?") ve 6 ("hangi üç şeye bakarsınız?").
+
 ## Akış
 1. (3 dk) Giriş: "Ağustostan bu yana beş şirket aynı şeyi çıkardı." Adları say: Grok Bot, Muse, ChatGPT dot, Claude Duet, Gemini agent. "Adları ezberlemeyin, mantığı öğrenin."
 2. (5 dk) Sohbet ile bot farkı (sayfadaki iki kutu). Üç parça: Kendi bilgisayarı var, hesaplarınıza bağlanır, siz sormadan başlar.

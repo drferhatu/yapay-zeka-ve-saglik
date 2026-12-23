@@ -1,0 +1,345 @@
+---
+week: 14
+title: "Bot Mantığı: Siz Yokken Çalışan Yapay Zeka"
+topic: "Mini proje atölyesi ve genel değerlendirme: uçtan uca bir sağlık-veri analizi"
+description: "Ağustostan bu yana beş büyük şirket aynı şeyi çıkardı: Grok Bot, Muse, ChatGPT dot, Claude Duet ve Gemini agent. Hepsinin mantığı aynı. Bu hafta o mantığı, nasıl kullanıldığını ve bir tıp öğrencisinin işine nerede yarayacağını kısa ve sade konuşuyoruz."
+module: m4
+semester: 1
+exam: false
+status: hazir
+changeNote: "Güncel bir gelişme üzerinden kısa bir tanıtım. Python yok, kurulum yok; kimseden bir şey satın alması beklenmiyor."
+tags:
+  - "bot"
+  - "ajan"
+  - "Claude Duet"
+  - "ChatGPT dot"
+  - "Grok Bot"
+  - "Muse"
+  - "Gemini agent"
+  - "onay"
+objectives:
+  - "Sürekli çalışan bir botu sıradan sohbet aracından ayıran üç özelliği söyler: Kendi bilgisayarı vardır, hesaplarınıza bağlanır, siz sormadan işe başlar."
+  - "Botun hangi işleri sormadan yaptığını, hangilerinde onay istediğini ve hangilerinin her zaman kullanıcıda kaldığını ayırt eder."
+  - "Bir bota sınırı belli, küçük bir görev verir ve sonucu doğrulamadan kullanmaz."
+links:
+  - title: "Claude Duet: Başlangıç rehberi"
+    url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
+    note: "İngilizce. Desteklenen ülkeler listesinde Türkiye var; ücretli plan gerekiyor."
+  - title: "ChatGPT: Getting started with your dot"
+    url: "https://help.openai.com/en/articles/20001530-getting-started-with-your-dot"
+    note: "İngilizce. Kurulum, onaylar ve sınırlar."
+resources:
+  - title: "Grok — Introducing Grok Bot (11 Ağustos 2026)"
+    url: "https://grok.com/news/introducing-grok-bot"
+    note: "Duyuru yazısı."
+  - title: "Grok Bot belgeleri — Get started ve How Grok Bot works"
+    url: "https://docs.grok.com/grok-bot/get-started"
+    note: "Kurulum adımları, onay kartı, şifrelerin nasıl saklandığı, örnek görevler."
+  - title: "Meta — Introducing Muse (8 Eylül 2026)"
+    url: "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"
+    note: "Ne olduğu, onaylar, yapılanların kaydı, ücret."
+  - title: "Meta — Muse, Now in the EU (7 Aralık 2026)"
+    url: "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/"
+    note: "AB'de 18 yaş üstü kullanıcılara açılış."
+  - title: "OpenAI — Introducing dots (29 Eylül 2026; 14 Aralık güncellemesi)"
+    url: "https://openai.com/index/introducing-dots/"
+    note: "Ne olduğu, hangi planlarda olduğu, 'hata yapabilir' uyarısı."
+  - title: "OpenAI Yardım — Getting started with your dot"
+    url: "https://help.openai.com/en/articles/20001530-getting-started-with-your-dot"
+    note: "Kurulum, yaş sınırı, onay kuralları, kullanıcıda kalan işler."
+  - title: "Anthropic — Get started with Claude Duet"
+    url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
+    note: "Kurulum adımları, ülke listesi, sabah özeti, 'hata yapabilir' uyarısı."
+  - title: "Anthropic — Claude Duet Safety, Privacy, and Security"
+    url: "https://claude.com/resources/articles/claude-duet-safety-privacy-and-security"
+    note: "Neyi sorar, neyi hiç yapmaz, şifreleri görüp görmediği."
+  - title: "Google — Meet the new Gemini agent (14 Aralık 2026)"
+    url: "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
+    note: "Agent sekmesi, açıldığı dört ülke, ücretsiz oluşu."
+  - title: "Google — The Gemini app becomes more agentic (19 Mayıs 2026)"
+    url: "https://blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app/"
+    note: "Gemini Spark ve Antigravity altyapısı; okul e-postası örneği."
+---
+
+import Sunum from '@/components/Sunum.astro';
+import Pano from '@/components/Pano.astro';
+import Soru from '@/components/Soru.astro';
+
+## Bu hafta kurulda ne var?
+
+Bu hafta kök hücre, hücre ölümü (nekroz, apoptoz, otofaji), kanser biyolojisi, amino asitlerin biyosentezi, kayan filamentler modeli, hemoglobin ve miyoglobin var. Örnek görevleri bu konulardan yazdım.
+
+## Panolar
+
+<Sunum>
+
+<Pano baslik="Beş şirket, tek fikir">
+
+<p class="sn-tek">Ağustostan bu yana beş büyük şirket art arda aynı türden bir ürün çıkardı. Adları farklı, mantıkları aynı. Bu hafta ürünleri tek tek ezberlemiyoruz; ortak mantığı öğreniyoruz, çünkü adlar değişecek ama mantık kalacak.</p>
+
+<ol class="sn-hat yazi">
+  <li><i>11<br />Ağu</i><div><strong>Grok Bot</strong><span>Beta olarak açıldı.</span></div></li>
+  <li><i>8<br />Eyl</i><div><strong>Muse</strong><span>Meta'nın botu. Önce ABD'de açıldı.</span></div></li>
+  <li><i>29<br />Eyl</i><div><strong>ChatGPT dot</strong><span>OpenAI, ChatGPT'nin içine yerleştirdi.</span></div></li>
+  <li><i>10<br />Ara</i><div><strong>Claude Duet</strong><span>Ekimdeki önizlemeden sonra genel kullanıma açıldı.</span></div></li>
+  <li><i>14<br />Ara</i><div><strong>Gemini agent</strong><span>Google'ın botu. Şimdilik dört ülkede.</span></div></li>
+</ol>
+
+<p class="sn-anlat">Dördüncü haftada sohbet botu ile ajanı ayırmıştık: Biri cevap yazıyordu, öteki iş yapıyordu. Bu haftaki botlar o ajanın bir adım ötesi. Siz uygulamayı kapatıp derse girdiğinizde de çalışmaya devam ediyorlar.</p>
+
+</Pano>
+
+<Pano baslik="Sohbet ile bot arasındaki fark">
+
+<p class="sn-tek">Bugüne kadar kullandığınız yapay zeka araçlarının çoğu sohbet aracıydı: Siz yazarsınız, o cevap verir ve iş orada biter. Botta ise işi verir ve çekilirsiniz.</p>
+
+<div class="sn-iki">
+  <div class="sn-kutu"><i>💬</i><strong>Sohbet aracı</strong><div class="sn-zincir"><b>Siz sorarsınız</b><b>Cevap verir</b><b>Biter</b></div><span>Siz yazmadıkça hiçbir şey yapmaz. Uygulamayı kapatınca iş de durur.</span></div>
+  <div class="sn-kutu kotu"><i>🤖</i><strong>Bot</strong><div class="sn-zincir"><b>Görev verirsiniz</b><b>Siz yokken çalışır</b><b>Gerekince sorar</b><b class="s">Bitince haber verir</b></div><span>Bazen siz sormadan başlar: Sabah özetini kendisi gönderir, yaklaşan bir tarihi kendisi hatırlatır.</span></div>
+</div>
+
+<p class="sn-soru">Siz derste otururken sizin adınıza çalışan bir yardımcıya ilk hangi işi verirdiniz?</p>
+
+</Pano>
+
+<Pano baslik="Botu bot yapan üç parça">
+
+<p class="sn-tek">Beş ürünün de kendi sayfalarında anlattığı düzen aynı üç parçadan oluşuyor. Bu üçünü bir arada gördüğünüz ürün, adı ne olursa olsun, bu haftaki anlamıyla bir bottur.</p>
+
+<div class="sn-uc">
+  <div class="sn-kutu"><i>☁️</i><strong>Kendi bilgisayarı var</strong><span>Bot sizin telefonunuzda değil, şirketin bulutunda kendine ayrılmış bir bilgisayarda çalışır. İçinde bir tarayıcı vardır; sizin gibi sayfa açar, form doldurur.</span></div>
+  <div class="sn-kutu"><i>🔗</i><strong>Hesaplarınıza bağlanır</strong><span>E-postanızı, takviminizi ve seçtiğiniz başka uygulamaları siz bağlarsınız. Bağlantıyı istediğiniz zaman kesebilirsiniz.</span></div>
+  <div class="sn-kutu"><i>⏰</i><strong>Siz sormadan başlar</strong><span>Bağlı hesaplara belli aralıklarla bakar. Önemli bir şey görürse yazar, görmezse sessiz kalır.</span></div>
+</div>
+
+<p class="sn-anlat">Telefonunuz kapalıyken işin sürebilmesi birinci parça sayesindedir. Şirketler bu türe "her zaman açık ajan" ya da "proaktif ajan" diyor.</p>
+
+</Pano>
+
+<Pano baslik="Botun bir günü">
+
+<p class="sn-tek">Hangi ürünü kullanırsanız kullanın gün aşağı yukarı aynı geçer. Aşağıdaki akış temsilîdir; sıradan bir çarşambanızı düşünün.</p>
+
+<ol class="sn-hat">
+  <li><i>🌅</i><div><small>Sabah</small><strong>Özet gönderir</strong><span>"Bugün üç dersin var. Perşembe günü sınav görünüyor. Dün gelen iki duyuruyu özetledim."</span></div></li>
+  <li><i>📚</i><div><small>Gün içinde</small><strong>İşi sürdürür</strong><span>Siz dersteyken bağlı hesaplara bakar, araştırır, taslak hazırlar.</span></div></li>
+  <li><i>✋</i><div><small>Kritik an</small><strong>Durur ve sorar</strong><span>Bir mesaj gönderecekse, bir şey ödeyecekse ya da silecekse önünüze bir onay kartı koyar.</span></div></li>
+  <li><i>✅</i><div><small>İş bitince</small><strong>Haber verir</strong><span>Ne yaptığını gösterir; yaptıklarının kaydı uygulamada durur.</span></div></li>
+</ol>
+
+<p class="sn-anlat">Günün en önemli anı üçüncü duraktır. Botun kendi başına nereye kadar gidebileceği o anda belli olur; sıradaki iki panoda ona bakıyoruz.</p>
+
+</Pano>
+
+<Pano baslik="Neyi sorar, neyi sormaz?">
+
+<p class="sn-tek">Botların hepsi yapacakları işi üçe ayırıyor. Ayrıntı üründen ürüne değişir, ama trafik ışığı gibi düşünürseniz aklınızda kalır.</p>
+
+<div class="sn-uc">
+  <div class="sn-kutu yesil"><i>🟢</i><strong>Sormadan yapar</strong><span>Okur, arar, karşılaştırır, taslak yazar.</span></div>
+  <div class="sn-kutu sari"><i>🟡</i><strong>Önce sorar</strong><span>Mesaj göndermek, ödeme yapmak, bir şeyi silmek ya da yayımlamak.</span></div>
+  <div class="sn-kutu kirmizi"><i>🔴</i><strong>Size kalır</strong><span>Şifre değiştirmek, girişin son adımı, hesaplar arasında para aktarmak.</span></div>
+</div>
+
+<p class="sn-anlat">Dikkat ederseniz yeşildeki işlerin hepsi geri alınabilir: Okunan sayfa da yazılan taslak da kimseye ulaşmaz. Gönderilen mesaj ve yapılan ödeme ise geri gelmez; bot orada durur.</p>
+
+</Pano>
+
+<Pano baslik="Onay kartı">
+
+<p class="sn-tek">Sarı ışıkta karşınıza çıkan şeye onay kartı deniyor. Aşağıdaki çizim temsilî, ama gerçeği de buna benzer: Ne yapılacağı, kime gideceği ve içeriği önünüzdedir.</p>
+
+<div class="sn-onay">
+  <small>Onayınız gerekiyor</small>
+  <strong>E-posta gönderilecek</strong>
+  <dl><dt>Kime</dt><dd>Danışman hocam</dd><dt>Konu</dt><dd>Görüşme saati</dd><dt>Metin</dt><dd>"Hocam merhaba, perşembe 11.15 görüşmesi için…"</dd></dl>
+  <div><span>Onayla</span><span>Düzelt</span><span>Vazgeç</span></div>
+</div>
+
+<p class="sn-soru">Bu kartı onaylamadan önce hangi üç şeye bakarsınız?</p>
+
+<p class="sn-anlat">Şifreler için de ortak bir çözüm var: Şifrenizi sohbete yazmazsınız. Güvenli bir kutuya girersiniz; bot o kutuyu kullanarak giriş yapar ama şifrenin kendisini görmez. Beş şirketin dördü bunu kendi sayfasında açıkça yazıyor; Google ise girişin kendi şifre yöneticisi üzerinden yapıldığını söylüyor.</p>
+
+</Pano>
+
+<Pano baslik="Beş bot, tek tablo">
+
+<p class="sn-tek">Durum 23 Aralık 2026 itibarıyla ve şirketlerin kendi sayfalarına göre şöyle:</p>
+
+| Bot | Nerede açılır? | Ücret | Türkiye'de? |
+|---|---|---|---|
+| **Grok Bot** | Ayrı bir masaüstü ve telefon uygulaması | Ücretli planlara dahil | Sayfalarında ülke bilgisi yok |
+| **Muse** (Meta) | Ayrı uygulama, muse.ai ve WhatsApp | Çoğu kullanım ücretsiz | ABD, AB ve birkaç ülkede açıldı; sayfalarında Türkiye'yi göremedim |
+| **ChatGPT dot** | ChatGPT'nin içinde, Dot sekmesi | Plus, Pro ve Business planlarında | Şirket "dünya genelinde" diyor; ülke listesi vermiyor |
+| **Claude Duet** | Ayrı uygulama ve claude.ai/duet | Ücretli planlara dahil; ücretsiz planda yok | Var: Desteklenen 153 ülke arasında |
+| **Gemini agent** | Gemini uygulamasında Agent sekmesi | Ücretsiz | Henüz yok: ABD, Kanada, Avustralya, Güney Kore |
+
+<p class="sn-sonuc">Sizden bir şey satın almanızı ya da kurmanızı <em>beklemiyorum</em>.</p>
+
+<p class="sn-anlat">Çoğu ücretli bir aboneliğin içinde. Ücretsiz olan ikisinden Gemini agent Türkiye'de henüz açık değil; Muse için de Türkiye'yi kapsayan bir duyuru göremedim. ChatGPT dot ve Gemini agent ayrıca 18 yaş sınırı koyuyor, Muse da AB'de aynı sınırı uyguluyor. Mantığını bilin; elinize geçtiği gün nasıl kullanacağınızı bilerek başlarsınız.</p>
+
+</Pano>
+
+<Pano baslik="Google'da iki ad: Spark ve Agent">
+
+<p class="sn-tek">Google tarafında iki ayrı ad duyacaksınız ve bu ikisi kolayca birbirine karışıyor.</p>
+
+<div class="sn-iki">
+  <div class="sn-kutu"><i>🧩</i><small>Mayıs 2026</small><strong>Gemini Spark</strong><span>Google'ın yazdığına göre Antigravity altyapısını kullanıyor. Antigravity, Google'ın yazılım geliştiriciler için hazırladığı ajan ortamının adı.</span></div>
+  <div class="sn-kutu"><i>🗂️</i><small>Aralık 2026</small><strong>Agent sekmesi</strong><span>Gemini uygulamasına geldi. Şimdilik dört ülkede ücretsiz denenebiliyor.</span></div>
+</div>
+
+<p class="sn-anlat">Okuduğum sayfalarda Google bu ikisinin aynı ürün olup olmadığını açıkça yazmıyor. Bu yüzden "Antigravity üzerinde çalışıyor" cümlesini şimdilik yalnızca Spark için kurabiliyoruz.</p>
+
+</Pano>
+
+<Pano baslik="Nasıl kullanılır? Dört adım">
+
+<p class="sn-tek">Hangi botu açarsanız açın adımlar aynıdır. Dördünü de küçük tutarsanız ilk gün başınız ağrımaz.</p>
+
+<ol class="sn-hat">
+  <li><i>🚪</i><div><strong>1. Açın</strong><span>Hesabınızla girin. Nerede açıldığı tabloda yazıyor.</span></div></li>
+  <li><i>🔗</i><div><strong>2. Tek bir hesap bağlayın</strong><span>Önce yalnızca takviminizi ya da e-postanızı bağlayın; hepsini birden değil.</span></div></li>
+  <li><i>🎯</i><div><strong>3. Küçük bir görev verin</strong><span>Sınırı belli olsun. Sonuna "hiçbir şey gönderme, hiçbir şey satın alma" yazın.</span></div></li>
+  <li><i>🔁</i><div><strong>4. Düzenli hale getirin</strong><span>Sonuç doğruysa "bunu her sabah yap" deyin. Görev zamanlanır; istediğiniz zaman durdurursunuz.</span></div></li>
+</ol>
+
+<p class="sn-don">↻ İlk görev işe yaradıysa ikincisini ekleyin, yaramadıysa görevi daha da küçültün.</p>
+
+</Pano>
+
+<Pano baslik="Bir tıp öğrencisi ne için kullanır?">
+
+<p class="sn-tek">Aşağıdaki görevleri olduğu gibi yazabilirsiniz. Hepsinde sınırı siz çiziyorsunuz: Botun neyi yapacağını da neyi yapmayacağını da görevin içinde söylüyorsunuz.</p>
+
+<p class="sn-etiket">🌅 <b>Sabah özeti.</b> Takviminiz bağlıyken:</p>
+
+```text
+Her sabah 07.30'da bugünkü derslerimi ve bu hafta yaklaşan sınav ve teslim tarihlerini üç satırda özetle.
+```
+
+<p class="sn-etiket">📬 <b>Okul e-postası.</b> Duyuruları kaçırmamak için:</p>
+
+```text
+Okul e-postamı her akşam kontrol et. Sınav, ders değişikliği ve teslim tarihi içerenleri tek mesajda özetle. Hiçbir e-postayı yanıtlama ve silme.
+```
+
+<p class="sn-etiket">🗓️ <b>Sınav takvimi.</b> Kurul sınavına doğru:</p>
+
+```text
+Kurul sınavım 15 Ocak'ta. Konu listem aşağıda. Bugünden sınava kadar her güne bir konu düşecek şekilde çalışma planı çıkar ve takvimime taslak olarak ekle; son üç günü tekrara ayır.
+```
+
+</Pano>
+
+<Pano baslik="Tekrar, kaynak ve gündelik işler">
+
+<p class="sn-tek">Bot yalnızca hatırlatmaz, düzenli iş de çıkarır. Aşağıda bu haftanın kurul konularından bir tekrar testi, merak ettiğiniz bir alanda kaynak takibi ve dersle ilgisi olmayan ama vakit yiyen bir iş var.</p>
+
+<p class="sn-etiket">🧪 <b>Haftalık tekrar.</b> Bu haftanın konularından:</p>
+
+```text
+Her cuma 18.00'de bana apoptoz, nekroz ve otofaji farklarından 10 soruluk bir tekrar testi hazırla. Cevapları ayrı bir bölümde ver; emin olmadığın yerleri işaretle.
+```
+
+<p class="sn-etiket">📚 <b>Kaynak takibi.</b> Merak ettiğiniz bir konu için:</p>
+
+```text
+Ayda bir, kök hücre tedavileri üzerine yayımlanan yeni derleme makalelerini tara. Başlığını, dergisini ve bağlantısını listele; özet uydurma, yalnızca makalenin kendi özetinden aktar.
+```
+
+<p class="sn-etiket">🚌 <b>Gündelik işler.</b> Vakit yiyen bir takip:</p>
+
+```text
+Elazığ–Ankara otobüs biletlerinde 30 Ocak için fiyatları haftada iki kez kontrol et, değişiklik olursa haber ver. Satın alma.
+```
+
+<p class="sn-anlat">Tekrar testinin cevaplarını yine kitabınızdan kontrol edersiniz. Bot da yanılır; neden böyle dediğimi iki pano sonra göreceksiniz.</p>
+
+</Pano>
+
+<Pano baslik="İyi kullanmanın altı kuralı">
+
+<p class="sn-tek">Botu iyi kullanmak ona çok iş vermek anlamına gelmez; işin sınırını iyi çizmek anlamına gelir. Altı kural yeter.</p>
+
+<div class="sn-uc">
+  <div class="sn-kutu"><i>🌱</i><strong>1. Küçük başlayın</strong><span>Önce tek bir görev; işe yaradığını görünce ikincisi.</span></div>
+  <div class="sn-kutu"><i>✍️</i><strong>2. Sınırı görevin içine yazın</strong><span>"Gönderme", "satın alma", "silme" kelimeleri sizin emniyet kemerinizdir.</span></div>
+  <div class="sn-kutu"><i>🔗</i><strong>3. Yalnızca gereken hesabı bağlayın</strong><span>Takvim yetiyorsa e-postayı bağlamayın.</span></div>
+  <div class="sn-kutu"><i>👀</i><strong>4. Onay kartını okuyun</strong><span>Kime gidiyor, ne yazıyor, ne kadar ödüyor? Kartın varlık sebebi sizin okumanız.</span></div>
+  <div class="sn-kutu"><i>🔍</i><strong>5. Sonucu doğrulayın</strong><span>Anthropic, Duet'in bir yazışmayı yanlış okuyabileceğini yazıyor; OpenAI de dot'un hata yapabileceğini söylüyor.</span></div>
+  <div class="sn-kutu"><i>🚫</i><strong>6. Hasta verisi yok</strong><span>Bu kural bu derste hiç değişmedi.</span></div>
+</div>
+
+</Pano>
+
+<Pano baslik="Botun iki yeni riski">
+
+<p class="sn-tek">Botun, sohbet aracında olmayan iki riski var. İkisi de aynı yerden doğuyor: Bot sizin adınıza okuyor ve sizin adınıza giriş yapıyor.</p>
+
+<div class="sn-iki">
+  <div class="sn-kutu kotu"><i>🎣</i><strong>Okuduğu şeye kanabilir</strong><span>İnternette gezerken okuduğu bir sayfanın içine, ona yönelik gizli bir talimat saklanmış olabilir. Şirketler buna karşı önlem alıyor. Grok Bot'un belgeleri, botun yalnızca sizin yazdıklarınızı talimat saydığını, ama bu denetimlerin riski tümüyle ortadan kaldırmadığını açıkça yazıyor.</span></div>
+  <div class="sn-kutu kotu"><i>🔐</i><strong>Kurum hesabı bağlanmaz</strong><span>Bot hesaplarınıza sizin adınıza girer. Staj yaptığınız hastanenin sistemini, hasta bilgisi içeren bir yazışmayı ya da kurumun size verdiği bir hesabı, kurumun açık izni olmadan hiçbir bota bağlamayın.</span></div>
+</div>
+
+<p class="sn-anlat">Onay kartını okumak bu yüzden de önemli: Bot yanlış yönlendirilmiş olsa bile gönderme ve ödeme adımında son söz sizdedir.</p>
+
+</Pano>
+
+<Pano baslik="Aklınızda kalsın">
+
+<p class="sn-tek">Bu hafta kurmanız gereken bir şey yok. Botlardan biri elinize geçtiği gün şu üç cevabı hatırlamanız yeter.</p>
+
+<div class="sn-uc">
+  <div class="sn-kutu iyi"><i>🤖</i><strong>Bot nedir?</strong><span>Bulutta kendi bilgisayarı olan, hesaplarınıza bağlanan, siz yokken çalışan ve gerektiğinde size dönen kişisel ajan.</span></div>
+  <div class="sn-kutu iyi"><i>🚦</i><strong>Nerede durur?</strong><span>Okumayı, aramayı ve taslak yazmayı sormadan yapar. Göndermeden, ödemeden, silmeden önce onay ister.</span></div>
+  <div class="sn-kutu iyi"><i>🔍</i><strong>Size ne kalır?</strong><span>Onay kartını okumak ve sonucu kaynağından doğrulamak. Botlar da yanılır.</span></div>
+</div>
+
+<p class="sn-don">📌 Sınava hazırlanırken kullanacağınız çalışma sorularını haftaya bu sitede paylaşacağım.</p>
+
+</Pano>
+
+## Haftanın iki sorusu
+
+Soru havuzuna giden iki soru; havuz sitede açık, sınavdaki sorular buradan seçilecek.
+
+<Pano baslik="Birinci soru">
+
+<Soru
+  metin={`Bu hafta anlatılan "bot"u sıradan bir sohbet aracından ayıran temel özellik hangisidir?`}
+  secenekler={[
+    "Daha uzun cevaplar yazması",
+    "Siz uygulamayı kapattıktan sonra da bulutta kendi bilgisayarında işi sürdürmesi ve gerektiğinde size dönmesi",
+    "Hiç hata yapmaması",
+    "İnternet olmadan çalışması",
+    "Yalnızca tek bir uygulamayla çalışması",
+  ]}
+  dogru={1}
+  aciklama="Bot, bulutta kendine ayrılmış bir bilgisayarda çalıştığı için siz yokken de işi sürdürür; hata yapabilir ve internete ihtiyaç duyar."
+/>
+
+</Pano>
+
+<Pano baslik="İkinci soru">
+
+<Soru
+  metin="Bot, hazırladığı bir e-postayı göndermek için önünüze bir onay kartı koydu. Doğru davranış hangisidir?"
+  secenekler={[
+    "Vakit kaybetmemek için okumadan onaylamak",
+    "Bir daha sormaması için bütün onayları kapatmak",
+    "Kime gideceğini ve ne yazdığını okuyup ona göre onaylamak, düzeltmek ya da vazgeçmek",
+    "Şifrenizi sohbete yazıp işi bota bırakmak",
+    "Kartı görmezden gelmek",
+  ]}
+  dogru={2}
+  aciklama="Onay kartı, botun yanlış anlayabileceği yerde son kararı size bırakmak için vardır; okumadan onaylamak ya da onayları kapatmak bu güvenceyi ortadan kaldırır."
+/>
+
+</Pano>
+
+</Sunum>
+
+## Haftanın Özeti
+
+Ağustostan bu yana beş şirket aynı türden bir ürün çıkardı: Grok Bot, Muse, ChatGPT dot, Claude Duet ve Gemini agent. Hepsinin mantığı ortak: Bulutta kendi bilgisayarı olan, hesaplarınıza bağlanan, siz yokken çalışan ve gerektiğinde size dönen kişisel bir ajan. Okumayı, aramayı, taslak yazmayı sormadan yapar; göndermeden, ödemeden, silmeden önce onay ister; şifre değiştirmek gibi işler her zaman sizde kalır. Çoğu ücretli bir aboneliğin içinde ve bir kısmı Türkiye'de henüz açık değil; o yüzden bu hafta kurmanız gereken bir şey yok. Kullandığınız gün dört adımı hatırlayın: Açın, tek bir hesap bağlayın, sınırı belli küçük bir görev verin, sonucu doğrulayınca düzenli hale getirin. Botlar da yanılır ve okudukları şeye kanabilir; onay kartını okumak ve sonucu kaynağından doğrulamak sizin işiniz.

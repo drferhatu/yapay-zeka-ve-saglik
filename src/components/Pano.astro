@@ -1,0 +1,12 @@
+---
+/**
+ * Sunum.astro içindeki tek pano (kart). Numarayı Sunum.astro sırayla yazar.
+ * Kullanım (MDX): <Pano baslik="Botun bir günü"> … </Pano>
+ */
+interface Props { baslik: string }
+const { baslik } = Astro.props;
+---
+<section class="sn-p" data-p>
+  <header><b data-no></b><h3>{baslik}</h3></header>
+  <slot />
+</section>

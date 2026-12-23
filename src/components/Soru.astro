@@ -1,0 +1,20 @@
+---
+/**
+ * Pano içinde çoktan seçmeli soru. Bir seçeneğe basılınca doğru cevap ve açıklama görünür.
+ * Tıklama Sunum.astro içindeki betikle yönetilir.
+ * Kullanım (MDX): <Soru metin="…" secenekler={['…', '…']} dogru={1} aciklama="…" />  (dogru: 0'dan başlar)
+ */
+interface Props { metin: string; secenekler: string[]; dogru: number; aciklama: string }
+const { metin, secenekler, dogru, aciklama } = Astro.props;
+const harf = ['A', 'B', 'C', 'D', 'E', 'F'];
+---
+<div class="sn-test" data-test>
+  <p class="sn-kok">{metin}</p>
+  <div class="sn-sec">
+    {secenekler.map((s, i) => (
+      <button type="button" data-sec data-dogru={i === dogru ? 'evet' : undefined}><b>{harf[i]}</b><span>{s}</span></button>
+    ))}
+  </div>
+  <p class="sn-acik" data-acik hidden><strong>Cevap {harf[dogru]}.</strong> {aciklama}</p>
+  <p class="sn-ipucu" data-ipucu>Bir seçeneğe dokunun, cevap ve açıklaması görünür.</p>
+</div>
